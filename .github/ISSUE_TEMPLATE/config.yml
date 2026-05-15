@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Releases documentation
+    url: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+    about: Review how GitHub Releases expose tags, release notes, and assets.
+  - name: GitHub CLI release create
+    url: https://cli.github.com/manual/gh_release_create
+    about: Review the gh release create command used by this automation.

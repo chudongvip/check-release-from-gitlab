@@ -1,0 +1,63 @@
+name: Release request
+description: Request publishing existing service or SDK artifacts to GitHub Release.
+title: "[Release] "
+labels:
+  - release
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub repository
+      placeholder: owner/repository
+    validations:
+      required: true
+  - type: input
+    id: tag
+    attributes:
+      label: Release tag
+      placeholder: sdk-v1.2.3
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Release title
+      placeholder: SDK v1.2.3
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Channel
+      options:
+        - stable
+        - next
+        - beta
+        - rc
+        - snapshot
+    validations:
+      required: true
+  - type: textarea
+    id: artifact_source
+    attributes:
+      label: Artifact source
+      description: Link the upstream CI job or artifact bundle that already produced the release files.
+      placeholder: https://gitlab.example.com/group/project/-/jobs/123
+    validations:
+      required: true
+  - type: checkboxes
+    id: release_mode
+    attributes:
+      label: Release mode
+      options:
+        - label: Create as draft first
+          required: true
+        - label: Mark as prerelease when the channel is not stable
+          required: false
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation
+      description: List the CI checks that produced and verified the artifacts before GitHub Release publication.
+    validations:
+      required: true

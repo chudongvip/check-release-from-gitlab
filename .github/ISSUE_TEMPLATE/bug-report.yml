@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a defect in released assets, release notes, or GitHub Release automation.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the failure in one or two sentences.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - GitHub Release
+        - Release artifact
+        - Release notes or manifest
+        - CI workflow
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Release tag or URL
+      placeholder: v1.2.3 / https://github.com/owner/repo/releases/tag/v1.2.3
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Provide the exact commands, download steps, or CI job URL used to reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Provide operating system, runtime, browser, or package manager details when relevant.
